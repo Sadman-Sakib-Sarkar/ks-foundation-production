@@ -1,105 +1,97 @@
-# Kasimuddin Sarkar Foundation (KSL) Platform
+# Kasimuddin Sarkar Foundation (KSF) Platform
 
-![Project Status](https://img.shields.io/badge/Status-Active%20Development-brightgreen)
-![License](https://img.shields.io/badge/License-Proprietary-red)
-![Version](https://img.shields.io/badge/Version-1.0.0-blue)
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-Build-646CFF?logo=vite&logoColor=white)
+![Django](https://img.shields.io/badge/Django-5.x-092E20?logo=django&logoColor=white)
+![DRF](https://img.shields.io/badge/DRF-REST%20API-A30000)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-Styling-06B6D4?logo=tailwindcss&logoColor=white)
 
-**🌐 Live Site:** [https://ksf.console.bd](https://ksf.console.bd)
+> **Deployment Note:** Previously deployed in production on DigitalOcean (`ksf.console.bd`); currently offline/archived. See the screenshots and architecture breakdown below.
 
-A comprehensive, full-stack web application designed to manage the multifaceted operations of the **Kasimuddin Sarkar Foundation**. This platform digitalizes the foundation's Library Services, Health Camps, Social Welfare programs, and Community Blogs, providing a centralized hub for administrators, staff, and public members.
+A full-stack web application designed to digitize and manage the operations of the **Kasimuddin Sarkar Foundation (KSF)**—centralizing Library Services, Health Camps, Social Welfare programs, and Community Blogs for administrators, staff, and public members.
 
-The system is built for **scale, security, and performance**, leveraging a modern stack with React (Vite) on the frontend and Django Rest Framework (DRF) on the backend, optimized for deployment on DigitalOcean cloud infrastructure.
-
----
-
-## 🚀 Key Features
-
-### 📚 Library Management System
-*   **Digital Catalog:** Manage thousands of books with details like authors, categories, and stock levels.
-*   **Smart Search:** Real-time search with debouncing for instant results.
-*   **Borrowing System:** Track borrowed books, due dates, and return history.
-*   **Exports:**
-    *   **PDF Generation:** Optimized for **Bengali fonts**, ensuring accurate script rendering for print catalogs.
-    *   **Excel Export:** Download complete book lists for offline inventory management.
-
-### 🏥 Health & Wellbeing Wing
-*   **Camp Management:** Schedule and manage free health checkup camps (Eye, Dental, General).
-*   **Doctor Availability:** Track visiting doctors and their schedules.
-*   **Gallery:** Showcase images from past health camps and community events.
-
-### ✍️ Community Blog & CMS
-*   **Rich Text Editor:** Integrated **ReactQuill** editor with image resizing and formatting support.
-*   **Interactive System:** Commenting system, read counters, and social sharing.
-*   **Role-Based Access:** Public reading access vs. Member/Staff authoring privileges.
-
-### 🛡️ User & Security
-*   **Role-Based Access Control (RBAC):** Distinct permissions for Superusers, Admins, Staff, and General Members.
-*   **Secure Authentication:** JWT (JSON Web Tokens) with refresh rotation.
-*   **Account Security:**
-    *   Email Verification flow.
-    *   Forgot/Reset Password functionality.
-    *   **ReCAPTCHA V3** integration to prevent bot spam.
-*   **File Security:**
-    *   **UUID Renaming:** All uploads are renamed to UUIDs to prevent enumeration attacks.
-    *   **Auto-Cleanup:** Orphaned files are automatically deleted to save storage.
-    *   **Validation:** Strict file size and type enforcement (Images < 5MB).
-
-### ⚙️ Professional Admin Panel
-*   **Custom Dashboard:** A bespoke React-based dashboard for quick stats and management.
-*   **Enhanced Django Admin:** Powered by **Django Jazzmin** for a sleek, responsive administrative interface.
+Built for scale, security, and performance using **React (Vite)** on the frontend and **Django REST Framework (DRF)** on the backend, architected for production deployment on **DigitalOcean**.
 
 ---
 
-## 🛠️ Technology Stack
+## Screenshots
 
-### Frontend
-*   **Framework:** React 18 + Vite (High-performance build tool)
-*   **Styling:** Tailwind CSS (Modern, utility-first styling) with Dark Mode support.
-*   **State Management:** Zustand (Lightweight global state).
-*   **UI Components:** Lucide React Icons, Custom Modals, Toasts (React Hot Toast).
-*   **Routing:** React Router DOM v6 with Protected Routes.
+| Home / Landing Page | Admin Dashboard |
+| :---: | :---: |
+| ![Homepage](screenshots/homepage.png) | ![Dashboard](screenshots/dashboard.png) |
 
-### Backend
-*   **Core:** Python 3.10+
-*   **Framework:** Django 5.x + Django Rest Framework (DRF).
-*   **Authentication:** `rest_framework_simplejwt`.
-*   **Utilities:** `Pillow` (Image processing), `django-cleanup`.
-
-### Database
-*   **Development:** SQLite (for rapid prototyping).
-*   **Production:** **PostgreSQL 16** (Robust, ACID-compliant RDBMS).
+| Library Catalog | Health Camps & Blog |
+| :---: | :---: |
+| ![Library](screenshots/library.png) | ![Health Camps](screenshots/health-camps.png) |
 
 ---
 
-## ☁️ Production Infrastructure (DigitalOcean)
+## Key Features
 
-The application is architected for a high-performance production environment on **DigitalOcean Droplets** using **Ubuntu Linux**.
+### Library Management System
+* **Digital Catalog:** Manage thousands of books with author, category, and stock tracking.
+* **Smart Search:** Real-time debounced search for instant catalog filtering.
+* **Borrowing System:** Track borrowed books, due dates, and return history.
+* **Exports:**
+  * **PDF Generation:** Optimized for Bengali fonts to ensure accurate script rendering for print catalogs.
+  * **Excel Export:** Download full inventory lists for offline management.
 
-### server Architecture
-*   **Web Server:** **Nginx** acting as a high-performance reverse proxy and load balancer.
-*   **Application Server:** **Gunicorn** (Green Unicorn) running as a robust WSGI HTTP server, managed by **Systemd** for process supervision and auto-restart.
-*   **Database connection Pooling:** **PgBouncer** is implemented to manage PostgreSQL connection pooling, drastically reducing overhead for high-traffic operations.
-*   **SSL/Security:** Secured via Let's Encrypt Certbot (HTTPS).
+### Health & Wellbeing Wing
+* **Camp Management:** Schedule and coordinate free health checkup camps (Eye, Dental, General).
+* **Doctor Availability:** Track visiting doctors and schedules.
+* **Event Gallery:** Showcase media from past health camps and community initiatives.
 
-### Storage & Backups
-*   **Object Storage:** **DigitalOcean Spaces** (S3-compatible) is utilized for storing user-uploaded media files (images, documents), ensuring scalable and reliable storage independent of the compute instance.
-*   **Database Backups:** Automated scheduled backups of the PostgreSQL database are stored securely in DigitalOcean Spaces for disaster recovery.
+### Community Blog & CMS
+* **Rich Text Editor:** Integrated `ReactQuill` editor with image resizing and formatting support.
+* **Interactive Engagement:** Commenting system, read counters, and social sharing.
+* **Role-Based Publishing:** Public reading access separated from Member/Staff authoring privileges.
 
-### CI/CD Pipeline
-*   **GitHub Actions:** Automated workflows for testing, building, and deploying code changes to the live server.
+### User Management & Security
+* **Role-Based Access Control (RBAC):** Distinct permission tiers for Superusers, Admins, Staff, and General Members.
+* **JWT Authentication:** Token-based auth with refresh rotation via `djangorestframework-simplejwt`.
+* **Account Protection:** Email verification flow, password reset workflow, and Google reCAPTCHA v3 bot protection.
+* **File Upload Security:**
+  * **UUID Renaming:** All uploaded files are renamed to UUIDs to prevent enumeration attacks.
+  * **Auto-Cleanup:** Orphaned media files are automatically purged via `django-cleanup`.
+  * **Strict Validation:** File type and size enforcement (images under 5 MB).
+
+### Admin Panel
+* **Custom React Dashboard:** Bespoke analytics and quick-management interface.
+* **Enhanced Django Admin:** Styled with `Django Jazzmin` for responsive backend administration.
 
 ---
 
-## 💻 Local Installation Guide
+## Technology Stack
+
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | React 18, Vite, Tailwind CSS (Dark Mode), Zustand, React Router DOM v6, Lucide React, React Hot Toast |
+| **Backend** | Python 3.10+, Django 5.x, Django REST Framework, SimpleJWT, Pillow, `django-cleanup` |
+| **Database** | SQLite (Development), PostgreSQL 16 (Production) |
+| **Infrastructure** | DigitalOcean Droplets (Ubuntu), Nginx, Gunicorn + Systemd, PgBouncer, Let's Encrypt (Certbot), DigitalOcean Spaces (S3), GitHub Actions |
+
+---
+
+## Production Infrastructure (DigitalOcean)
+
+* **Web & App Tier:** **Nginx** reverse proxy and load balancer fronting **Gunicorn** (WSGI), supervised by **Systemd** for automatic restarts, secured with **Let's Encrypt (HTTPS)**.
+* **Database Pooling:** **PgBouncer** configured in front of PostgreSQL 16 to reduce connection overhead under load.
+* **Object Storage & Backups:** **DigitalOcean Spaces** (S3-compatible) for decoupled user media storage and automated scheduled PostgreSQL disaster-recovery backups.
+* **CI/CD Pipeline:** **GitHub Actions** workflows automating testing, builds, and production deployments.
+
+---
+
+## Local Installation Guide
 
 ### Prerequisites
-*   Node.js 18+
-*   Python 3.10+
-*   Git
+* Node.js 18+
+* Python 3.10+
+* Git
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/Sadman-Sakib-Sarkar/ks-foundation-production.git
+git clone [https://github.com/Sadman-Sakib-Sarkar/ks-foundation-production.git](https://github.com/Sadman-Sakib-Sarkar/ks-foundation-production.git)
 cd ks-foundation-production
 ```
 
@@ -109,38 +101,28 @@ cd backend
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-
-# Migrate Database
 python manage.py migrate
-
-# Create Superuser
 python manage.py createsuperuser
-
-# Run Server
 python manage.py runserver
 ```
-*Backend runs on `http://localhost:8000`*
+Backend runs at `http://localhost:8000`.
 
 ### 3. Frontend Setup
 ```bash
 cd frontend
 npm install
-
-# Run Development Server
 npm run dev
 ```
-*Frontend runs on `http://localhost:5173`*
+Frontend runs at `http://localhost:5173`.
 
 ### 4. Environment Variables
-Rename `.env.example` to `.env` in both folders and populate required secrets (DB credentials, API keys).
+Rename `.env.example` to `.env` in both `backend/` and `frontend/`, then populate your database credentials, JWT secrets, and API keys.
 
 ---
 
-## 👨‍💻 Developer & Maintainer
+## Developer & Maintainer
 
-**Developed by:** [Sadman Sakib Sarkar (sadman.console.bd)](https://sadman.console.bd)
-*Full Stack Developer & Software Engineer*
+**Md. Sadman Sakib Sarkar** — Associate Machine Learning Engineer & Full-Stack Developer  
+GitHub: [@Sadman-Sakib-Sarkar](https://github.com/Sadman-Sakib-Sarkar) | Email: `contact@sadman.uk`
 
----
-
-&copy; 2025-2026 Kashimuddin Sarkar Foundation. All rights reserved.
+© 2025–2026 Kasimuddin Sarkar Foundation. All rights reserved.
